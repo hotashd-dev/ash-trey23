@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ash Trey — Fighter. Founder. Agent.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F5F1;
+    --paper-2:#ECEDE8;
+    --ink:#14161A;
+    --navy:#16233D;
+    --oxblood:#7A1E2B;
+    --gray:#6B7280;
+    --line:#D6D7D1;
+    --max:1080px;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Archivo', sans-serif;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--oxblood);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:16px;
+    height:1px;
+    background:var(--oxblood);
+    display:inline-block;
+  }
+  a{ color:inherit; }
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 32px;
+  }
+  ::selection{ background:var(--oxblood); color:#fff; }
+
+  /* Signature: the spine — a vertical rule that runs the full page,
+     shifting from navy (discipline) to oxblood (drive) as you scroll,
+     representing the two halves of one identity fusing into one line. */
+  .spine{
+    position:fixed;
+    top:0; left:50%;
+    width:2px;
+    height:100%;
+    background:linear-gradient(to bottom, var(--navy) 0%, var(--navy) 45%, var(--oxblood) 55%, var(--oxblood) 100%);
+    opacity:0.08;
+    z-index:0;
+    pointer-events:none;
+    transform:translateX(-50%);
+  }
+
+  header{
+    position:sticky; top:0;
+    background:rgba(244,245,241,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    z-index:10;
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .nav .mark{
+    font-family:'Archivo', sans-serif;
+    font-weight:800;
+    font-size:1rem;
+    letter-spacing:-0.01em;
+  }
+  .nav .mark span{ color:var(--oxblood); }
+  .nav ul{
+    list-style:none;
+    display:flex;
+    gap:28px;
+  }
+  .nav a{
+    text-decoration:none;
+    font-size:0.85rem;
+    font-weight:500;
+    color:var(--gray);
+    transition:color 0.2s ease;
+  }
+  .nav a:hover{ color:var(--ink); }
+  .nav .contact-btn{
+    border:1px solid var(--ink);
+    padding:8px 16px;
+    font-size:0.8rem;
+    font-weight:600;
+    text-decoration:none;
+    color:var(--ink);
+    transition:all 0.2s ease;
+  }
+  .nav .contact-btn:hover{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .navlinks{ display:flex; align-items:center; gap:28px; }
+
+  /* HERO */
+  .hero{
+    padding:120px 0 90px;
+    position:relative;
+  }
+  .hero .eyebrow{ margin-bottom:28px; }
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.02;
+    max-width:920px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--oxblood);
+  }
+  .hero p.lede{
+    max-width:520px;
+    margin-top:28px;
+    color:var(--gray);
+    font-size:1.05rem;
+  }
+
+  .stat-strip{
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    margin-top:64px;
+  }
+  .stat{
+    padding:22px 24px;
+    border-left:1px solid var(--line);
+  }
+  .stat:first-child{ border-left:none; padding-left:0; }
+  .stat .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:1.6rem;
+    font-weight:500;
+    color:var(--navy);
+  }
+  .stat .label{
+    font-size:0.78rem;
+    color:var(--gray);
+    margin-top:4px;
+  }
+
+  section{
+    padding:88px 0;
+    position:relative;
+  }
+  section + section{ border-top:1px solid var(--line); }
+
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:52px;
+    gap:24px;
+  }
+  .section-head h2{
+    font-size:clamp(1.8rem, 3.2vw, 2.4rem);
+    margin-top:12px;
+  }
+  .section-head .tag{
+    font-size:0.85rem;
+    color:var(--gray);
+    max-width:280px;
+    text-align:right;
+  }
+
+  /* DUALITY — about section, two halves meeting at the spine */
+  .duality{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+  }
+  .half{
+    padding:0 40px;
+  }
+  .half:first-child{
+    padding-left:0;
+    border-right:1px solid var(--line);
+  }
+  .half:last-child{
+    padding-right:0;
+  }
+  .half .role{
+    font-family:'Archivo', sans-serif;
+    font-weight:700;
+    font-size:1.15rem;
+    margin-bottom:14px;
+  }
+  .half:first-child .role{ color:var(--navy); }
+  .half:last-child .role{ color:var(--oxblood); }
+  .half p{ color:var(--gray); font-size:0.96rem; }
+  .half p + p{ margin-top:14px; }
+
+  /* PILLARS */
+  .pillars{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .pillar{
+    background:var(--paper);
+    padding:36px 32px;
+    transition:background 0.25s ease;
+  }
+  .pillar:hover{ background:var(--paper-2); }
+  .pillar .pnum{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--oxblood);
+    margin-bottom:20px;
+  }
+  .pillar h3{
+    font-size:1.15rem;
+    margin-bottom:12px;
+  }
+  .pillar p{
+    color:var(--gray);
+    font-size:0.92rem;
+  }
+
+  /* WORK / VENTURES */
+  .ventures{
+    display:flex;
+    flex-direction:column;
+  }
+  .venture{
+    display:grid;
+    grid-template-columns:140px 1fr 200px;
+    align-items:center;
+    gap:24px;
+    padding:26px 0;
+    border-top:1px solid var(--line);
+    text-decoration:none;
+  }
+  .venture:last-child{ border-bottom:1px solid var(--line); }
+  .venture .vtag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--gray);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  .venture h3{
+    font-size:1.2rem;
+    font-weight:600;
+  }
+  .venture .vdesc{
+    color:var(--gray);
+    font-size:0.9rem;
+    margin-top:4px;
+  }
+  .venture .vstatus{
+    text-align:right;
+    font-size:0.8rem;
+    color:var(--navy);
+    font-weight:600;
+  }
+
+  /* SKILLS */
+  .skillgrid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:40px;
+  }
+  .skillrow{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .skillrow .sname{ font-weight:600; font-size:0.95rem; }
+  .skillrow .sbar{
+    width:120px;
+    height:4px;
+    background:var(--line);
+    position:relative;
+  }
+  .skillrow .sbar span{
+    position:absolute; left:0; top:0; height:100%;
+    background:var(--navy);
+  }
+
+  /* CONTACT */
+  .contact{
+    text-align:left;
+  }
+  .contact h2{
+    font-size:clamp(2rem, 4.5vw, 3.2rem);
+    max-width:600px;
+  }
+  .contact .cta-row{
+    display:flex;
+    gap:16px;
+    margin-top:36px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 26px;
+    font-size:0.9rem;
+    font-weight:600;
+    text-decoration:none;
+    transition:all 0.2s ease;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn-primary:hover{ background:var(--oxblood); }
+  .btn-outline{
+    border:1px solid var(--ink);
+    color:var(--ink);
+  }
+  .btn-outline:hover{
+    background:var(--ink);
+    color:var(--paper);
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:32px 0;
+  }
+  footer .wrap{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.8rem;
+    color:var(--gray);
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  @media (max-width: 900px){
+    .pillars{ grid-template-columns:repeat(2, 1fr); }
+  }
+
+  @media (max-width: 760px){
+    .nav ul{ display:none; }
+    .stat-strip{ grid-template-columns:repeat(2,1fr); }
+    .stat:nth-child(3), .stat:nth-child(5){ border-left:none; }
+    .duality{ grid-template-columns:1fr; }
+    .half:first-child{ border-right:none; border-bottom:1px solid var(--line); padding-bottom:32px; margin-bottom:32px; }
+    .half{ padding:0; }
+    .pillars{ grid-template-columns:1fr; }
+    .venture{ grid-template-columns:1fr; gap:6px; }
+    .venture .vstatus{ text-align:left; }
+    .skillgrid{ grid-template-columns:1fr; gap:0; }
+    .section-head{ flex-direction:column; align-items:flex-start; }
+    .section-head .tag{ text-align:left; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--oxblood);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="spine"></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="mark">ASH TREY<span>.</span></div>
+    <div class="navlinks">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#do">What I Do</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+      </ul>
+      <a href="#contact" class="contact-btn">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Benoni, Gauteng, South Africa</div>
+    <h1>Discipline in the dojo.<br><em>Drive</em> in the business.</h1>
+    <p class="lede">I'm Kgotso Mokoena — known online as Ash Trey. Kyokushin karate practitioner and MMA competitor by training, business owner and agent by trade. Two different arenas, one mindset: show up, put in the reps, and win on merit.</p>
+
+    <div class="stat-strip">
+      <div class="stat">
+        <div class="num">Kyokushin</div>
+        <div class="label">Martial art trained</div>
+      </div>
+      <div class="stat">
+        <div class="num">MMA</div>
+        <div class="label">Competing discipline</div>
+      </div>
+      <div class="stat">
+        <div class="num">Founder</div>
+        <div class="label">Social media agency</div>
+      </div>
+      <div class="stat">
+        <div class="num">Agent</div>
+        <div class="label">Client-facing deals</div>
+      </div>
+      <div class="stat">
+        <div class="num">YouTuber</div>
+        <div class="label">Content creator</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2>One mindset, two arenas.</h2>
+      </div>
+      <div class="tag">The same discipline that holds up under a Kyokushin gi holds up in a client pitch.</div>
+    </div>
+
+    <div class="duality reveal">
+      <div class="half">
+        <div class="role">The Fighter</div>
+        <p>Kyokushin karate is a full-contact style — there's no padding for excuses. Training builds the kind of composure that doesn't crack under pressure, and MMA sharpens that further: reading an opponent, adjusting mid-round, staying calm when the plan breaks down.</p>
+        <p>That's not a metaphor I reach for after the fact — it's genuinely where my work ethic comes from.</p>
+      </div>
+      <div class="half">
+        <div class="role">The Founder & Agent</div>
+        <p>Off the mat, I run a social media marketing agency and act as an agent — pitching, negotiating, and closing on behalf of clients. Sales is a live exchange, same as sparring: you read the room, you adapt, and you don't flinch.</p>
+        <p>I'm Kgotso — 21, based in Benoni, building this out day by day under the name Ash Trey — client work, digital products, and a growing set of ventures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="do">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">What I Do</div>
+        <h2>Three disciplines, one standard.</h2>
+      </div>
+    </div>
+
+    <div class="pillars reveal">
+      <div class="pillar">
+        <div class="pnum">01</div>
+        <h3>Kyokushin Karate</h3>
+        <p>Full-contact training built on control, conditioning, and repetition. The discipline that everything else is built on top of.</p>
+      </div>
+      <div class="pillar">
+        <div class="pnum">02</div>
+        <h3>MMA Competition</h3>
+        <p>Taking that foundation into mixed martial arts — competing, adapting, and testing what the training actually holds up to.</p>
+      </div>
+      <div class="pillar">
+        <div class="pnum">03</div>
+        <h3>Business & Agency</h3>
+        <p>Running a social media marketing agency and working as an agent — pitching clients, closing deals, and delivering results.</p>
+      </div>
+      <div class="pillar">
+        <div class="pnum">04</div>
+        <h3>YouTube & Content</h3>
+        <p>Creating content under the Ash Trey name — documenting the training, the business, and the process of building both.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Currently Building</div>
+        <h2>Where the work lives.</h2>
+      </div>
+      <div class="tag">Add real links and results here as they come in.</div>
+    </div>
+
+    <div class="ventures reveal">
+      <a class="venture" href="#">
+        <div class="vtag">Agency</div>
+        <div>
+          <h3>Social Media Marketing for Restaurants</h3>
+          <div class="vdesc">Helping local restaurants grow their online presence and bookings.</div>
+        </div>
+        <div class="vstatus">In progress →</div>
+      </a>
+      <a class="venture" href="#">
+        <div class="vtag">Digital Products</div>
+        <div>
+          <h3>Courses & Digital Downloads</h3>
+          <div class="vdesc">Teaching the agency model and other skills I've built hands-on.</div>
+        </div>
+        <div class="vstatus">In progress →</div>
+      </a>
+      <a class="venture" href="#">
+        <div class="vtag">Agent Work</div>
+        <div>
+          <h3>Client Representation & Deals</h3>
+          <div class="vdesc">Pitching, negotiating, and closing on behalf of clients.</div>
+        </div>
+        <div class="vstatus">Ongoing →</div>
+      </a>
+      <a class="venture" href="#">
+        <div class="vtag">Content</div>
+        <div>
+          <h3>YouTube — Ash Trey</h3>
+          <div class="vdesc">Documenting the training, the business grind, and everything between.</div>
+        </div>
+        <div class="vstatus">In progress →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Skills</div>
+        <h2>Trained on the mat, applied at the table.</h2>
+      </div>
+    </div>
+
+    <div class="skillgrid reveal">
+      <div>
+        <div class="skillrow"><span class="sname">Sales & Negotiation</span><div class="sbar"><span style="width:90%"></span></div></div>
+        <div class="skillrow"><span class="sname">Social Media Strategy</span><div class="sbar"><span style="width:85%"></span></div></div>
+        <div class="skillrow"><span class="sname">Client Communication</span><div class="sbar"><span style="width:90%"></span></div></div>
+        <div class="skillrow"><span class="sname">Content Creation (YouTube)</span><div class="sbar"><span style="width:75%"></span></div></div>
+      </div>
+      <div>
+        <div class="skillrow"><span class="sname">Kyokushin Karate</span><div class="sbar"><span style="width:80%"></span></div></div>
+        <div class="skillrow"><span class="sname">MMA Fundamentals</span><div class="sbar"><span style="width:70%"></span></div></div>
+        <div class="skillrow"><span class="sname">Discipline Under Pressure</span><div class="sbar"><span style="width:95%"></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow reveal">Get In Touch</div>
+    <h2 class="reveal">Looking to work together — on the mat or in business?</h2>
+    <div class="cta-row reveal">
+      <a href="mailto:hotashd@gmail.com" class="btn btn-primary">Email Me</a>
+      <a href="https://wa.me/27781765250" class="btn btn-outline">Message on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Kgotso Mokoena (Ash Trey) — Benoni, Gauteng</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold:0.15 });
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
